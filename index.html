@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Pasar Modern Shopee Style</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f5f5f5;
+}
+
+header {
+    background: #ee4d2d;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+input {
+    padding: 8px;
+    width: 200px;
+    border-radius: 5px;
+    border: none;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 10px;
+}
+
+.produk {
+    background: white;
+    margin: 10px;
+    padding: 10px;
+    width: 160px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.produk img {
+    width: 100%;
+}
+
+button {
+    background: #ee4d2d;
+    color: white;
+    border: none;
+    padding: 8px;
+    width: 100%;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#cartBtn {
+    cursor: pointer;
+}
+
+#popupKeranjang {
+    position: fixed;
+    right: 10px;
+    top: 60px;
+    background: white;
+    width: 250px;
+    padding: 10px;
+    border-radius: 10px;
+    display: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    margin: 5px 0;
+}
+
+#checkoutForm {
+    display: none;
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 300px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>🛍️ Shopee KW 😆</h2>
+    <input type="text" placeholder="Cari produk..." onkeyup="cari(this.value)">
+    <div id="cartBtn" onclick="toggleCart()">🛒 (<span id="jumlah">0</span>)</div>
+</header>
+
+<div id="popupKeranjang">
+    <h3>Keranjang</h3>
+    <div id="list"></div>
+    <p id="total">Total: 0</p>
+    <button onclick="checkout()">Checkout</button>
+</div>
+
+<div id="checkoutForm">
+    <h3>Checkout</h3>
+    <input placeholder="Nama"><br><br>
+    <input placeholder="Alamat"><br><br>
+    <button onclick="alert('Pesanan berhasil!')">Kirim</button>
+</div>
+
+<div class="container" id="produkList"></div>
+
+<script>
+let produk = [
+    {nama:"Beras", harga:12000},
+    {nama:"Minyak", harga:15000},
+    {nama:"Gula", harga:10000},
+    {nama:"Telur", harga:20000},
+    {nama:"Susu", harga:18000}
+];
+
+let keranjang = [];
+
+function tampilProduk(data){
+    let html = "";
+    data.forEach((p,i)=>{
+        html += `
+        <div class="produk">
+            <img src="https://via.placeholder.com/150">
+            <h4>${p.nama}</h4>
+            <p>Rp ${p.harga}</p>
+            <button onclick="tambah(${i})">Beli</button>
+        </div>`;
+    });
+    document.getElementById("produkList").innerHTML = html;
+}
+
+function tambah(i){
+    keranjang.push(produk[i]);
+    updateCart();
+}
+
+function updateCart(){
+    let list = document.getElementById("list");
+    list.innerHTML = "";
+    let total = 0;
+
+    keranjang.forEach((item,index)=>{
+        total += item.harga;
+        list.innerHTML += `
+        <div class="item">
+            ${item.nama}
+            <button onclick="hapus(${index})">X</button>
+        </div>`;
+    });
+
+    document.getElementById("total").innerText = "Total: Rp " + total;
+    document.getElementById("jumlah").innerText = keranjang.length;
+}
+
+function hapus(i){
+    keranjang.splice(i,1);
+    updateCart();
+}
+
+function toggleCart(){
+    let popup = document.getElementById("popupKeranjang");
+    popup.style.display = popup.style.display == "block" ? "none":"block";
+}
+
+function checkout(){
+    document.getElementById("checkoutForm").style.display = "block";
+}
+
+function cari(text){
+    let hasil = produk.filter(p => p.nama.toLowerCase().includes(text.toLowerCase()));
+    tampilProduk(hasil);
+}
+
+tampilProduk(produk);
+</script>
+
+</body>
+</html>

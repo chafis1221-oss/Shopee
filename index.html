@@ -1,193 +1,317 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<title>Pasar Modern Shopee Style</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Estate | Arsitektur & Konstruksi Mewah</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark: #0a0a0a;
+            --darker: #050505;
+            --light: #ffffff;
+            --soft-grey: #a8a8a8;
+        }
 
-<style>
-body {
-    margin: 0;
-    font-family: Arial;
-    background: #f5f5f5;
-}
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
 
-header {
-    background: #ee4d2d;
-    color: white;
-    padding: 15px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
 
-input {
-    padding: 8px;
-    width: 200px;
-    border-radius: 5px;
-    border: none;
-}
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(0, 0, 0, 0.95);
+            position: fixed;
+            width: 100%;
+            z-index: 2000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
 
-.container {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    padding: 10px;
-}
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
 
-.produk {
-    background: white;
-    margin: 10px;
-    padding: 10px;
-    width: 160px;
-    border-radius: 10px;
-    text-align: center;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-}
+        nav ul { display: flex; list-style: none; }
+        nav ul li a {
+            color: var(--light);
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        nav ul li a:hover { color: var(--gold); }
 
-.produk img {
-    width: 100%;
-}
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
 
-button {
-    background: #ee4d2d;
-    color: white;
-    border: none;
-    padding: 8px;
-    width: 100%;
-    border-radius: 5px;
-    cursor: pointer;
-}
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            margin-bottom: 10px;
+        }
 
-#cartBtn {
-    cursor: pointer;
-}
+        .gold-text { color: var(--gold); }
 
-#popupKeranjang {
-    position: fixed;
-    right: 10px;
-    top: 60px;
-    background: white;
-    width: 250px;
-    padding: 10px;
-    border-radius: 10px;
-    display: none;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-}
+        /* Layanan Section */
+        .services { padding: 100px 8%; background: var(--darker); text-align: center; }
+        .services h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 50px; }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
 
-.item {
-    display: flex;
-    justify-content: space-between;
-    margin: 5px 0;
-}
+        .service-card {
+            background: #111;
+            padding: 40px;
+            border: 1px solid #222;
+            transition: 0.4s;
+        }
 
-#checkoutForm {
-    display: none;
-    position: fixed;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%,-50%);
-    background: white;
-    padding: 20px;
-    border-radius: 10px;
-    width: 300px;
-}
+        .service-card:hover { border-color: var(--gold); transform: translateY(-10px); }
+        .service-card i { font-size: 2rem; color: var(--gold); margin-bottom: 20px; display: block; }
 
-</style>
+        /* Gallery / Foto Gerak */
+        .gallery { padding: 80px 0; background: var(--dark); text-align: center; }
+        .gallery h2 { font-family: 'Playfair Display', serif; margin-bottom: 40px; }
+        
+        .slider-wrapper {
+            position: relative;
+            max-width: 1200px;
+            margin: auto;
+            height: 600px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .slide.active { opacity: 1; }
+        .slide img { width: 100%; height: 100%; object-fit: cover; }
+
+        .slide-info {
+            position: absolute;
+            bottom: 50px;
+            left: 50px;
+            text-align: left;
+            background: rgba(0,0,0,0.6);
+            padding: 20px 40px;
+            border-left: 5px solid var(--gold);
+            backdrop-filter: blur(5px);
+        }
+
+        /* Kontak Section */
+        .contact {
+            padding: 100px 8%;
+            display: flex;
+            justify-content: center;
+            background: var(--darker);
+        }
+
+        .contact-container {
+            width: 100%;
+            max-width: 900px;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 50px;
+        }
+
+        .contact-info h3 { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); }
+        
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            background: #111;
+            border: 1px solid #333;
+            color: #fff;
+        }
+
+        .btn-wa {
+            display: inline-block;
+            background: #25d366;
+            color: #fff;
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+        
+        .btn-wa:hover { background: #128c7e; }
+
+        .cta-gold {
+            background: var(--gold);
+            color: #000;
+            padding: 15px 40px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        footer { padding: 50px; text-align: center; border-top: 1px solid #222; color: #444; }
+
+        @media (max-width: 768px) {
+            .contact-container { grid-template-columns: 1fr; }
+            nav ul { display: none; }
+            .slider-wrapper { height: 400px; }
+        }
+    </style>
 </head>
-
 <body>
 
-<header>
-    <h2>🛍️ Shopee KW 😆</h2>
-    <input type="text" placeholder="Cari produk..." onkeyup="cari(this.value)">
-    <div id="cartBtn" onclick="toggleCart()">🛒 (<span id="jumlah">0</span>)</div>
-</header>
+    <nav>
+        <a href="#" class="logo">ELITE ESTATE</a>
+        <ul>
+            <li><a href="#">Beranda</a></li>
+            <li><a href="#layanan">Layanan</a></li>
+            <li><a href="#galeri">Galeri</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+        </ul>
+    </nav>
 
-<div id="popupKeranjang">
-    <h3>Keranjang</h3>
-    <div id="list"></div>
-    <p id="total">Total: 0</p>
-    <button onclick="checkout()">Checkout</button>
-</div>
+    <header class="hero">
+        <div class="hero-content">
+            <p style="letter-spacing: 5px; margin-bottom: 20px;">ARCHITECTURAL EXCELLENCE</p>
+            <h1>Hunian <span class="gold-text">Ikonik</span> & Eksklusif</h1>
+            <div style="width: 60px; height: 2px; background: var(--gold); margin: 30px auto;"></div>
+            <a href="https://wa.me/628123456789" class="cta-gold" style="text-decoration: none;">Hubungi Arsitek</a>
+        </div>
+    </header>
 
-<div id="checkoutForm">
-    <h3>Checkout</h3>
-    <input placeholder="Nama"><br><br>
-    <input placeholder="Alamat"><br><br>
-    <button onclick="alert('Pesanan berhasil!')">Kirim</button>
-</div>
+    <section id="layanan" class="services">
+        <h2>Layanan Premium</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Desain Arsitektur</h3>
+                <p>Perencanaan konsep bangunan mewah dengan detail estetika tingkat tinggi.</p>
+            </div>
+            <div class="service-card">
+                <h3>Interior Design</h3>
+                <p>Transformasi ruang dalam menjadi mahakarya visual yang nyaman dan fungsional.</p>
+            </div>
+            <div class="service-card">
+                <h3>Kontraktor Utama</h3>
+                <p>Pembangunan fisik dengan pengawasan ketat dan material grade premium.</p>
+            </div>
+        </div>
+    </section>
 
-<div class="container" id="produkList"></div>
+    <section id="galeri" class="gallery">
+        <h2>Portofolio Proyek</h2>
+        <div class="slider-wrapper">
+            <div class="slide active">
+                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80">
+                <div class="slide-info">
+                    <h4>The Royal Pavilion</h4>
+                    <p>Modern Classic - Jakarta</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80">
+                <div class="slide-info">
+                    <h4>Zen Garden Villa</h4>
+                    <p>Tropical Luxury - Bali</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1600607687940-47a04b629753?auto=format&fit=crop&w=1200&q=80">
+                <div class="slide-info">
+                    <h4>Glass Mansion</h4>
+                    <p>Contemporary - Singapore</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1600566753190-17f0bb2a6c3e?auto=format&fit=crop&w=1200&q=80">
+                <div class="slide-info">
+                    <h4>Sky High Penthouse</h4>
+                    <p>Urban Luxury - Surabaya</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<script>
-let produk = [
-    {nama:"Beras", harga:12000},
-    {nama:"Minyak", harga:15000},
-    {nama:"Gula", harga:10000},
-    {nama:"Telur", harga:20000},
-    {nama:"Susu", harga:18000}
-];
+    <section id="kontak" class="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Mari Diskusi</h3>
+                <p>Wujudkan rumah impian Anda bersama tim ahli kami.</p>
+                <a href="https://wa.me/6285363810100" class="btn-wa">WhatsApp Konsultasi</a>
+                <div style="margin-top: 30px;">
+                    <p><strong>Email:</strong> studio@eliteestate.com</p>
+                    <p><strong>Office:</strong> Sudirman Central, Jakarta</p>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <input type="text" placeholder="Nama Lengkap" required>
+                    <input type="email" placeholder="Alamat Email" required>
+                    <textarea rows="5" placeholder="Pesan Anda..."></textarea>
+                    <button type="submit" class="cta-gold">Kirim Permintaan</button>
+                </form>
+            </div>
+        </div>
+    </section>
 
-let keranjang = [];
+    <footer>
+        <p>&copy; 2026 ELITE ESTATE ARCHITECTURE. LUXURY LIVING SPECIALIST.</p>
+    </footer>
 
-function tampilProduk(data){
-    let html = "";
-    data.forEach((p,i)=>{
-        html += `
-        <div class="produk">
-            <img src="https://via.placeholder.com/150">
-            <h4>${p.nama}</h4>
-            <p>Rp ${p.harga}</p>
-            <button onclick="tambah(${i})">Beli</button>
-        </div>`;
-    });
-    document.getElementById("produkList").innerHTML = html;
-}
+    <script>
+        // JAVASCRIPT UNTUK FOTO BERGERAK (SLIDER)
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
 
-function tambah(i){
-    keranjang.push(produk[i]);
-    updateCart();
-}
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
 
-function updateCart(){
-    let list = document.getElementById("list");
-    list.innerHTML = "";
-    let total = 0;
+        setInterval(nextSlide, 5000); // Ganti gambar setiap 5 detik
 
-    keranjang.forEach((item,index)=>{
-        total += item.harga;
-        list.innerHTML += `
-        <div class="item">
-            ${item.nama}
-            <button onclick="hapus(${index})">X</button>
-        </div>`;
-    });
-
-    document.getElementById("total").innerText = "Total: Rp " + total;
-    document.getElementById("jumlah").innerText = keranjang.length;
-}
-
-function hapus(i){
-    keranjang.splice(i,1);
-    updateCart();
-}
-
-function toggleCart(){
-    let popup = document.getElementById("popupKeranjang");
-    popup.style.display = popup.style.display == "block" ? "none":"block";
-}
-
-function checkout(){
-    document.getElementById("checkoutForm").style.display = "block";
-}
-
-function cari(text){
-    let hasil = produk.filter(p => p.nama.toLowerCase().includes(text.toLowerCase()));
-    tampilProduk(hasil);
-}
-
-tampilProduk(produk);
-</script>
-
+        // ALERT FORM
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Pesan terkirim! Arsitek kami akan segera menghubungi Anda.');
+            this.reset();
+        });
+    </script>
 </body>
 </html>
